@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
+}
+
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  name String @unique
+  password String
+  createdAt DateTime @default(now())
+  dateBirth String
+}
+
+model Access {
+  id String @id @default(cuid())
+  userId String 
+  token String @unique
+  expiresAt DateTime
+  isRevoked Boolean  @default(false)
+}
+
+model Refresh {
+  id String @id @default(cuid())
+  userId String 
+  token String @unique
+  expiresAt DateTime
+  isRevoked Boolean  @default(false)
+}
